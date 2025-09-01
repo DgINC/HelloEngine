@@ -7,8 +7,8 @@
   },
   "configurePresets": [
     {
-      "name": "windows-default",
-      "hidden": false,
+      "name": "windows-base",
+      "hidden": true,
       "generator": "Ninja",
       "binaryDir": "${sourceDir}/out/build/${presetName}",
       "cacheVariables": {
@@ -23,27 +23,110 @@
         "lhs": "${hostSystemName}",
         "rhs": "Windows"
       }
+    },
+    {
+      "name": "linux-base",
+      "hidden": true,
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/out/build/${presetName}",
+      "cacheVariables": {
+        "CMAKE_C_COMPILER": "clang",
+        "CMAKE_CXX_COMPILER": "clang",
+        "CMAKE_CXX_STANDARD": "26",
+        "CMAKE_CXX_STANDARD_REQUIRED": "ON",
+        "CMAKE_EXPORT_COMPILE_COMMANDS": "YES"
+      },
+      "vendor": {
+        "microsoft.com/VisualStudioSettings/CMake/1.0": {
+          "hostOS": [ "Linux" ]
+        },
+        "microsoft.com/VisualStudioRemoteSettings/CMake/1.0": {
+          "sourceDir": "$env{HOME}/.vs/$ms{projectDirName}"
+        }
+      }
+    },
+    {
+      "name": "x64-windows-debug",
+      "displayName": "x64 Windows Debug",
+      "inherits": "windows-base",
+      "architecture": {
+        "value": "x64",
+        "strategy": "external"
+      },
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug"
+      }
+    },
+    {
+      "name": "x64-windows-debug-profile",
+      "displayName": "x64 Windows Plugins Profile Debug",
+      "inherits": "x64-windows-debug",
+      "architecture": {
+        "value": "x64",
+        "strategy": "external"
+      },
+      "cacheVariables": {
+        "HELLOENGINE_PROFILE_PLUGINS": "ON"
+      }
+    },
+    {
+      "name": "x64-windows-release",
+      "displayName": "x64 Windows Release",
+      "inherits": "x64-windows-debug",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release"
+      }
+    },
+    {
+      "name": "x64-linux-debug",
+      "displayName": "x64 Linux Debug",
+      "inherits": "linux-base",
+      "architecture": {
+        "value": "x64",
+        "strategy": "external"
+      },
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug"
+      }
+    },
+    {
+      "name": "x64-linux-release",
+      "displayName": "x64 Linux Release",
+      "inherits": "x64-linux-debug",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release"
+      }
     }
   ],
   "buildPresets": [
     {
-      "name": "windows-default",
-      "configurePreset": "windows-default"
+      "name": "x64 Windows Debug",
+      "configurePreset": "x64-windows-debug"
+    },
+    {
+      "name": "x64 Windows Release",
+      "configurePreset": "x64-windows-release"
+    },
+    {
+      "name": "x64 Linux Debug",
+      "configurePreset": "x64-linux-debug"
+    },
+    {
+      "name": "x64 Linux Release",
+      "configurePreset": "x64-linux-release"
     }
   ],
   "testPresets": [],
   "vendor": {
     "microsoft.com/VisualStudioSettings/CMake/1.0": {
       "hostOS": [ "Windows" ],
-      "intelliSenseMode": "windows-msvc-x64",
+      "intelliSenseMode": "windows-clang-x64",
       "configurationType": "Debug",
       "enableClangTidyCodeAnalysis": true,
       "launchTarget": "HelloEngine",
+      "defaultTarget": "HelloEngine",
       "targets": [
-        "HelloEngine",
-        "GameLogic",
-        "Physics",
-        "AI"
+        "HelloEngine"
       ],
       "remoteCopySourcesExclusionList": [
         "**/.git/**",
