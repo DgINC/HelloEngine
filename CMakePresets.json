@@ -1,0 +1,55 @@
+{
+  "version": 3,
+  "cmakeMinimumRequired": {
+    "major": 3,
+    "minor": 20,
+    "patch": 0
+  },
+  "configurePresets": [
+    {
+      "name": "windows-default",
+      "hidden": false,
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/out/build/${presetName}",
+      "cacheVariables": {
+        "CMAKE_C_COMPILER": "clang-cl.exe",
+        "CMAKE_CXX_COMPILER": "clang-cl.exe",
+        "CMAKE_CXX_STANDARD": "26",
+        "CMAKE_CXX_STANDARD_REQUIRED": "ON",
+        "CMAKE_EXPORT_COMPILE_COMMANDS": "YES"
+      },
+      "condition": {
+        "type": "equals",
+        "lhs": "${hostSystemName}",
+        "rhs": "Windows"
+      }
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "windows-default",
+      "configurePreset": "windows-default"
+    }
+  ],
+  "testPresets": [],
+  "vendor": {
+    "microsoft.com/VisualStudioSettings/CMake/1.0": {
+      "hostOS": [ "Windows" ],
+      "intelliSenseMode": "windows-msvc-x64",
+      "configurationType": "Debug",
+      "enableClangTidyCodeAnalysis": true,
+      "launchTarget": "HelloEngine",
+      "targets": [
+        "HelloEngine",
+        "GameLogic",
+        "Physics",
+        "AI"
+      ],
+      "remoteCopySourcesExclusionList": [
+        "**/.git/**",
+        "**/.svn/**",
+        "**/.hg/**"
+      ]
+    }
+  }
+}
